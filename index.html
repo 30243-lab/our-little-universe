@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090d28" />
+  <title>Our Little Universe — P ♡ N</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>♡</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="night-sky" aria-hidden="true">
+    <div class="stars stars-a"></div>
+    <div class="stars stars-b"></div>
+    <div class="shooting-star"></div>
+  </div>
+
+  <main id="app">
+    <section class="page active" id="welcome" data-page="1">
+      <div class="moon" aria-hidden="true"></div>
+      <div class="welcome-content glass">
+        <p class="eyebrow">A NEW YEAR WITH YOU</p>
+        <h1>Our Little Universe</h1>
+        <div class="initials">P <span>♡</span> N</div>
+        <p class="welcome-quote">Even if we're apart,<br />you're always in my heart.</p>
+        <button class="gold-button" data-go="fireworks">
+          Start Our Celebration <span>✨</span>
+        </button>
+      </div>
+      <div class="floating-flowers" aria-hidden="true">
+        <span>✿</span><span>♡</span><span>✦</span><span>❀</span>
+      </div>
+    </section>
+
+    <section class="page" id="fireworks" data-page="2">
+      <canvas id="fireworkCanvas"></canvas>
+      <div class="countdown-wrap">
+        <p class="eyebrow">A BEAUTIFUL MOMENT IS COMING</p>
+        <div id="countdown" class="countdown" aria-live="polite">2027</div>
+        <button id="launchButton" class="gold-button launch-button">
+          <span class="spark-icon">✦</span> Launch the fireworks
+        </button>
+        <button id="openGiftButton" class="gold-button gift-next hidden" data-go="gift">
+          Open your gift <span>♡</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="page" id="gift" data-page="3">
+      <div class="gift-layout">
+        <div class="gift-stage" id="giftStage">
+          <div class="gift-box" id="giftBox" role="button" tabindex="0" aria-label="Open gift box">
+            <div class="gift-lid">
+              <div class="lid-ribbon"></div>
+              <div class="bow">
+                <span class="bow-loop left"></span>
+                <span class="bow-knot"></span>
+                <span class="bow-loop right"></span>
+                <span class="bow-tail left-tail"></span>
+                <span class="bow-tail right-tail"></span>
+              </div>
+            </div>
+            <div class="gift-body">
+              <div class="gift-ribbon-v"></div>
+            </div>
+          </div>
+          <button id="uploadPhotoButton" class="upload-photo hidden">
+            + Add our photo
+          </button>
+          <input id="photoInput" type="file" accept="image/*" hidden />
+        </div>
+
+        <div class="gift-reveal" id="giftReveal" aria-hidden="true">
+          <div class="polaroid">
+            <div class="photo-placeholder" id="photoPlaceholder">
+              <span>Our favorite moment</span>
+            </div>
+            <img id="couplePhoto" alt="A special memory of P and N" hidden />
+          </div>
+          <div class="floating-hearts" id="floatingHearts" aria-hidden="true"></div>
+          <p class="gift-message">A little gift, made just for you ♡</p>
+          <button class="pink-button" data-go="letter">Read my letter <span>→</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="letter" data-page="4">
+      <div class="letter-shell">
+        <article class="letter-paper">
+          <div class="letter-wax-seal">P♡N</div>
+          <h2>Happy New Year 2027</h2>
+          <div id="letterText" class="letter-text" aria-live="polite"></div>
+          <div class="letter-signature">
+            <span>Always yours,</span>
+            <strong>P ♡</strong>
+          </div>
+          <button class="pink-button final-button" data-go="universe">
+            Our Little Universe <span>♡</span>
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <section class="page" id="universe" data-page="5">
+      <canvas id="finalCanvas"></canvas>
+      <div class="final-content">
+        <div class="final-stars" aria-hidden="true">✦　♡　✧　✿　⋆</div>
+        <h2>May we stay together through<br />every New Year.</h2>
+        <p>P ♡ N — 2027 and beyond.</p>
+        <button class="gold-button" data-go="welcome">
+          Begin again <span>↻</span>
+        </button>
+      </div>
+      <div class="rising-hearts" aria-hidden="true"></div>
+    </section>
+  </main>
+
+  <aside class="music-player" id="musicPlayer" aria-label="Music player">
+    <button class="music-toggle" id="musicToggle" aria-label="Expand music player">♫</button>
+    <div class="music-panel">
+      <div class="music-info">
+        <span class="music-note">♫</span>
+        <div>
+          <strong id="songTitle">Our song</strong>
+          <small>YouTube</small>
+        </div>
+      </div>
+      <div class="music-controls">
+        <button id="playPause" aria-label="Play music">▶</button>
+        <button id="muteButton" aria-label="Mute music">🔊</button>
+        <button id="repeatButton" aria-label="Repeat music" aria-pressed="true" class="active">↻</button>
+      </div>
+    </div>
+  </aside>
+
+  <div id="youtubePlayer" hidden></div>
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
